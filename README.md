@@ -5,7 +5,7 @@ Skill de Claude Code para hacer videos de alto nivel con código: aprende de vid
 ## Instalar (una vez)
 
 ```bash
-gh repo clone MadridBuilesRicardo/motion-studio ~/.claude/skills/motion-studio
+git clone https://github.com/MadridBuilesRicardo/motion-studio ~/.claude/skills/motion-studio
 bash ~/.claude/skills/motion-studio/install.sh
 ```
 
@@ -47,4 +47,4 @@ Abre Claude Code en la carpeta de tu proyecto y pide en lenguaje normal. La skil
 
 ## Aportar
 
-¿Una referencia o una técnica nueva? Rama + PR. Ricardo revisa qué entra.
+¿Una referencia o una técnica nueva? Fork o rama + PR. Ricardo revisa qué entra. Nunca subas llaves, nombres de clientes ni videos de terceros.
