@@ -4,6 +4,10 @@
 #   bash ~/.claude/skills/motion-studio/install.sh --kits     also download the public kits (library/_repos)
 #   bash ~/.claude/skills/motion-studio/install.sh --whisper  also install the local transcriber (one time)
 set -uo pipefail
+# On Windows (Git Bash / MSYS) delegate to the PowerShell installer.
+case "${OSTYPE:-}" in msys*|cygwin*|win32*)
+  exec powershell.exe -ExecutionPolicy Bypass -File "$(cd "$(dirname "$0")" && pwd -W 2>/dev/null || pwd)/install.ps1" $( [[ " $* " == *" --kits "* ]] && echo -Kits );;
+esac
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ok=1
 need() { # name, check command, how to install

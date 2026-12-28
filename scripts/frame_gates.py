@@ -151,7 +151,7 @@ def cmd_parity(a):
 
 def main():
     if not shutil.which("ffmpeg"):
-        sys.exit("falta ffmpeg (brew install ffmpeg)")
+        sys.exit("falta ffmpeg (Mac: brew install ffmpeg · Windows: winget install Gyan.FFmpeg)")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     d = sub.add_parser("determinism"); d.add_argument("project"); d.add_argument("--at"); d.add_argument("--out")

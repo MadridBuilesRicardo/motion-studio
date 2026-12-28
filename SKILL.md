@@ -29,6 +29,15 @@ El 27-dic el Mac se reinició solo: el rastreador CoTracker pidió 61 GB mientra
 - Subagentes en paralelo solo para leer, escribir o criticar. Los pesados van en fila por `heavy.py`.
 - Nunca cargues un video completo en un array (`ffmpeg ... rawvideo` → `np.frombuffer`). Lee frame por frame o solo los frames que necesitas.
 
+## Windows
+
+La skill nació en Mac, pero el equipo la usa también en Windows (app de Claude, pestaña Code, Local). Diferencias:
+- **Instalar:** `powershell -ExecutionPolicy Bypass -File "$HOME\.claude\skills\motion-studio\install.ps1"` (o `bash install.sh`, que lo delega). Revisa ffmpeg, yt-dlp, Python, uv, Node 22+ y psutil, y dice el comando `winget` de lo que falte.
+- **`heavy.py`:** funciona igual (uno a la vez); el tope de memoria necesita `python -m pip install psutil`.
+- **`remove-background`:** usa `--device cpu` (o `cuda` si hay GPU NVIDIA) en vez de `--device coreml`, que es solo de Mac.
+- **Scripts `.sh`:** corren en Git Bash. Si alguno falla por `sed -i ''` o rutas, adáptalo para esa máquina sin tocar el repo.
+- Lo marcado en las recetas como probado se probó en Mac; en Windows es la primera vez: mira los cuadros con más cuidado.
+
 ## Modo A · Ingerir una referencia (enlace o archivo)
 
 1. Descarga y desarma:

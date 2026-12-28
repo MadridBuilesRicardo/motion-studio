@@ -17,6 +17,10 @@ bash ~/.claude/skills/motion-studio/install.sh
 - fal: `~/.config/motion-studio/fal.key`
 - ElevenLabs: `~/.config/motion-studio/elevenlabs.key`
 
+### En Windows (app de Claude, pestaña Code)
+
+Pega en tu sesión de Claude: «Agrega la skill de github.com/MadridBuilesRicardo/motion-studio y dime cómo la incorporamos al flujo». Claude la clona en `%USERPROFILE%\.claude\skills\motion-studio` y corre `install.ps1`, que revisa lo que falta y da el comando `winget` de cada cosa. El tope de memoria necesita `python -m pip install psutil`.
+
 ## Actualizar
 
 ```bash
