@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+.hyperframes/
+.venv/
+.venv-*/
+scripts/pantalla/vendor/
+library/_repos/
+**/bake/.check-*
+*.key
+.env*
+# Private: delivered client/company work and internal playbooks (kept on the author's Mac only)
+references/demo-feature/
+templates/demo-feature-remotion/
+templates/tutorial-operativo/
+library/_palmier/
+library/**/contact.jpg
+templates/demo-feature-v2/

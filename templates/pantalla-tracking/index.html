@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<script src="assets/track.js"></script>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+#root { width:1080px; height:1920px; overflow:hidden; position:relative; background:#000; }
+/* Layer order: plate (z 1) -> tracked UI (z 2) -> occluder: hand, island, bezel corners (z 3) -> grain (z 4). */
+.layer { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+.layer video { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+#plate { z-index:1; }
+#occ { z-index:3; }
+/* The UI lives in its own flat space (UW x UH, the real capture) and is mapped onto the 4 tracked corners
+   with one matrix3d per frame. transform-origin MUST be 0 0: the homography maps (0,0)->tl. */
+#screen { position:absolute; left:0; top:0; width:603px; height:1311px; z-index:2; transform-origin:0 0; overflow:hidden; }
+#screen img { position:absolute; left:0; top:0; width:603px; height:1311px; filter:blur(0.7px) brightness(1.04) saturate(0.95); }
+/* Match the footage: soft top-to-bottom falloff like the real screen + a glass reflection band that slides with t. */
+#falloff { position:absolute; left:0; top:0; width:603px; height:1311px; background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.10)); }
+#glare { position:absolute; left:-603px; top:-400px; width:1809px; height:2111px; mix-blend-mode:screen; opacity:0.55;
+  background:linear-gradient(118deg, rgba(255,255,255,0) 44%, rgba(255,255,255,0.10) 49%, rgba(255,255,255,0.16) 50%, rgba(255,255,255,0.10) 51%, rgba(255,255,255,0) 56%); }
+#grain { z-index:4; background:url(assets/grain.png) repeat; background-size:512px 512px; opacity:0.06; mix-blend-mode:overlay; }
+</style>
+</head>
+<body>
+<div id="root" class="scene" data-composition-id="lab" data-start="0" data-duration="5" data-width="1080" data-height="1920" data-fps="30">
+
+  <div class="layer" id="plate"><video id="vp" src="assets/plate.mp4" data-start="0" data-duration="5" data-media-start="0" data-track-index="1" muted playsinline></video></div>
+
+  <div id="screen">
+    <img src="assets/ui-chat.png" alt="" />
+    <div id="falloff"></div>
+    <div id="glare"></div>
+  </div>
+
+  <div class="layer" id="occ"><video id="vo" src="assets/occluder.webm" data-start="0" data-duration="5" data-media-start="0" data-track-index="2" muted playsinline></video></div>
+
+  <div class="layer" id="grain"></div>
+
+  <script>
+(function () {
+  window.__timelines = window.__timelines || {};
+  var DUR = 5, W = 1080, H = 1920, UW = 603, UH = 1311;
+  var TR = window.SCREEN_TRACK;                     // corners per footage frame, from track_screen.py / track_cotracker.py
+  var SX = W / TR.size[0], SY = H / TR.size[1];     // tracked at the footage size, shown at 1080x1920
+  var N = TR.frames.length;
+
+  // Homography from the UI rectangle to the 4 corners (tl, tr, br, bl): solve the 8x8 system.
+  function homography(dst) {
+    var src = [[0, 0], [UW, 0], [UW, UH], [0, UH]], A = [], b = [];
+    for (var i = 0; i < 4; i++) {
+      var x = src[i][0], y = src[i][1], u = dst[i][0], v = dst[i][1];
+      A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u);
+      A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v);
+    }
+    for (var c = 0; c < 8; c++) {                   // Gauss-Jordan with partial pivoting
+      var p = c;
+      for (var r = c + 1; r < 8; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r;
+      var t = A[c]; A[c] = A[p]; A[p] = t; t = b[c]; b[c] = b[p]; b[p] = t;
+      for (r = 0; r < 8; r++) {
+        if (r === c) continue;
+        var f = A[r][c] / A[c][c];
+        for (var k = c; k < 8; k++) A[r][k] -= f * A[c][k];
+        b[r] -= f * b[c];
+      }
+    }
+    var h = b.map(function (v, i) { return v / A[i][i]; });
+    // CSS matrix3d is column-major: [h0 h3 0 h6 | h1 h4 0 h7 | 0 0 1 0 | h2 h5 0 1]
+    return "matrix3d(" + [h[0], h[3], 0, h[6], h[1], h[4], 0, h[7], 0, 0, 1, 0, h[2], h[5], 0, 1]
+      .map(function (v) { return v.toFixed(10); }).join(",") + ")";
+  }
+
+  // Push every edge BLEED px outwards so the UI slides under the bezel: hides the 1-2 px green fringe that the
+  // soft (blurred) screen edge leaves between the tracked line and the opaque bezel of the occluder.
+  var BLEED = 3;
+  function bleed(q, d) {
+    var cx = (q[0][0] + q[1][0] + q[2][0] + q[3][0]) / 4, cy = (q[0][1] + q[1][1] + q[2][1] + q[3][1]) / 4, L = [];
+    for (var i = 0; i < 4; i++) {
+      var a = q[i], b = q[(i + 1) % 4], dx = b[0] - a[0], dy = b[1] - a[1], n = Math.hypot(dx, dy);
+      var nx = dy / n, ny = -dx / n;
+      if ((a[0] - cx) * nx + (a[1] - cy) * ny < 0) { nx = -nx; ny = -ny; }   // outward normal
+      L.push([a[0] + nx * d, a[1] + ny * d, dx, dy]);
+    }
+    return [0, 1, 2, 3].map(function (i) {                                   // corner i = edge (i-1) x edge i
+      var l1 = L[(i + 3) % 4], l2 = L[i], den = l1[2] * l2[3] - l1[3] * l2[2];
+      var s = ((l2[0] - l1[0]) * l2[3] - (l2[1] - l1[1]) * l2[2]) / den;
+      return [l1[0] + s * l1[2], l1[1] + s * l1[3]];
+    });
+  }
+  var screen = document.getElementById("screen");
+  var glare = document.getElementById("glare");
+  var grain = document.getElementById("grain");
+  function drive(t) {
+    // Footage frame on screen at time t (plate starts at 0, same fps): pure function of t, no runtime tracking.
+    var i = Math.max(0, Math.min(N - 1, Math.floor(t * TR.fps + 1e-4)));
+    var q = TR.frames[i].map(function (p) { return [p[0] * SX, p[1] * SY]; });
+    screen.style.transform = homography(bleed(q, BLEED));
+    glare.style.transform = "translate(" + (-120 + 60 * t).toFixed(2) + "px," + (40 * Math.sin(t * 1.3)).toFixed(2) + "px)";
+    grain.style.backgroundPosition = ((i * 173) % 512) + "px " + ((i * 311) % 512) + "px"; // new grain every frame, from t
+  }
+  var clock = { t: 0 };
+  drive(0);
+  var TL = gsap.timeline({ paused: true });
+  TL.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", immediateRender: false, onUpdate: function () { drive(clock.t); } }, 0);
+  window.__timelines["lab"] = TL;
+})();
+  </script>
+</div>
+</body>
+</html>

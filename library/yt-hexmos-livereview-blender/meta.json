@@ -1,0 +1,16 @@
+{
+ "source": "https://www.youtube.com/watch?v=QDKi2aRWRJo",
+ "title": "Why AI-Generated Code Needs Risk-Aware Code Review (and What Meta Did)",
+ "uploader": "Hexmos",
+ "uploader_id": "@hexmos1763",
+ "upload_date": "20261015",
+ "description": "LiveReview: Risk-Aware AI Code Review for Business-Critical Systems\n\nAuto-Approve Up to 50% of Your Pull Requests, Safely\n\nRisk scoring decides which MRs/PRs are safe enough to ship without a human, so your team only spends review time on risky and critical changes.\n\nThe risk score blends:\n\n- Semantic LLM analysis\n- A custom ML model trained on your production risk signals\n- Static graph-based codebase analysis\n\nInspired by Meta's RADAR paper\n\n- 50× fewer production incidents\n- 3× fewer rollbacks\n- 35% faster reviews\n\nSite: https://hexmos.com/livereview\nGitHub: https://github.com/HexmosTech/LiveReview\n\n0:12 How do you even inspect so much AI-generated code?\n0:25 Customers walk away: how do you stay competitive?\n0:38 Inspection holds everything up\n0:59 Why inspection wins\n1:15 Human-only review vs. agent-only review\n2:01 How Meta fixed the attention problem\n2:19 LiveReview for engineers   \n3:11 Demo: auto-approve low-risk MRs, block the risky ones",
+ "webpage_url": "https://www.youtube.com/watch?v=QDKi2aRWRJo",
+ "like_count": 6,
+ "view_count": 126,
+ "duration": 219.498231,
+ "width": 1920,
+ "height": 1080,
+ "fps": 30.0,
+ "has_audio": true
+}

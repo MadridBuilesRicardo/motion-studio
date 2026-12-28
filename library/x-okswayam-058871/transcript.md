@@ -1,0 +1,32 @@
+# Transcripción (faster-whisper medium, idioma en p=1.00)
+
+- [   0.0–   3.0] AI is reshaping every industry.
+- [   3.0–   5.0] Real estate is no exception.
+- [   5.0–   9.0] But in real estate, AI isn't about replacing brokers.
+- [   9.0–  13.0] It's about solving two problems that cost agencies millions every year.
+- [  13.0–  17.0] The first, new leads arrive 24-7 across every channel.
+- [  17.0–  22.0] Without immediate, consistent follow-up, those opportunities vanish within hours.
+- [  22.0–  26.0] The second, your CRM is full of untapped revenue.
+- [  26.0–  29.0] Dormant leads, renters who became buyers,
+- [  29.0–  31.0] buyers who are ready to sell again.
+- [  31.0–  34.0] Without smart re-engagement, millions are left on the table.
+- [  34.0–  40.0] Novo Agent is your AI workforce built specifically for real estate agencies and developers
+- [  40.0–  43.0] to solve both problems and beyond.
+- [  43.0–  47.0] We understand the real estate value chain from first inquiry to final close,
+- [  47.0–  50.0] and we know exactly where revenue leaks every day.
+- [  50.0–  56.0] Our AI agents work like a human team across WhatsApp, SMS, email, and even phone calls,
+- [  56.0–  62.0] ensuring every lead is instantly handled or reactivated, intelligently qualified,
+- [  62.0–  64.0] and seamlessly converted.
+- [  64.0–  67.0] Your brokers can then focus on closing.
+- [  67.0–  70.0] The AI handles everything else consistently and at scale.
+- [  70.0–  74.0] Backed by Valet Group and Barnes International,
+- [  74.0–  76.0] two global leaders in the industry,
+- [  76.0–  80.0] Novo Agent is already live and delivering impressive results.
+- [  80.0–  84.0] Our platform gives you full visibility in real time,
+- [  84.0–  89.0] live conversations, lead status, and performance metrics.
+- [  89.0–  94.0] As an official meta partner, security and compliance are at the core of what we do.
+- [  94.0–  99.0] You decide exactly where AI stops, and human action begins.
+- [  99.0– 102.0] Scale your revenue. Grow your pipeline.
+- [ 102.0– 104.0] Maximize what your brokers can achieve.
+- [ 104.0– 107.0] Start transforming your business in seven days.
+- [ 107.0– 109.0] Book your live demo today.

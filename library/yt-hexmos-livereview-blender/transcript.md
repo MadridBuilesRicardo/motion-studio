@@ -1,0 +1,70 @@
+# Transcripción (faster-whisper medium, idioma en p=1.00)
+
+- [   0.0–   2.6] AI writes your code faster than your team can review it.
+- [   2.6–   7.2] Every MR is twice as big as last year, and every dev ships one and a half times more of them.
+- [   7.2–  10.6] So reviewers run out of attention and may skip the changes that are actually risky.
+- [  14.2–  16.7] How do you even inspect so much AI-generated code?
+- [  17.6–  21.7] More code means more interconnections, more complexity, and more bugs.
+- [  25.5–  30.3] So customers walk away over downtime, security holes, slow apps, and bad UI.
+- [  35.3–  38.7] How do you stay competitive? You need a better inspection layer.
+- [  42.0–  43.1] It starts with inspection.
+- [  43.8–  46.0] Inspection gives engineers confidence.
+- [  46.0–  48.7] Engineers confidence gives customers confidence.
+- [  48.7–  52.0] And customer confidence keeps you competitive and the money coming in.
+- [  52.6–  55.1] Without inspection, everything above it collapses.
+- [  59.7–  60.8] Now picture this.
+- [  60.8–  62.2] You ship without inspection.
+- [  62.2–  64.3] Your competitor inspects every change.
+- [  64.3–  65.2] Who does the customer pick?
+- [  68.0–  68.6] Easy.
+- [  68.6–  71.7] Customers pick the better product when price and new updates are the same.
+- [  71.7–  74.8] If you don't inspect what you ship, your competitor will ship with higher standards.
+- [  75.7–  77.7] Option 1. You review everything.
+- [  78.0–  81.2] Features are shipped carefully, but you can't keep up with the pace.
+- [  81.2–  83.8] Option 2. Let agents do it all.
+- [  83.8–  87.3] Fast, but no one's sweating the details and the subtle things break.
+- [  87.3–  89.9] Customers notice because the most refined product wins.
+- [  91.3–  95.7] Or let agents handle the low risk changes and keep humans only for the risky ones.
+- [  95.7–  99.1] Agents for speed and scale, human judgment only where risk is.
+- [  99.1– 102.3] That beats reviewing everything and it beats agents alone.
+- [ 102.3– 104.0] Every team wants three things.
+- [ 104.0– 106.9] The same headcount, more results, and a better product.
+- [ 107.0– 109.2] Only risk-aware review gets all three.
+- [ 109.2– 110.8] That's how you stay competitive.
+- [ 110.8– 112.7] Why only humans on risky changes?
+- [ 112.7– 114.1] Because common sense!
+- [ 114.1– 117.7] AI lets everyone ship more, but it doesn't make more great products.
+- [ 117.7– 121.0] Human judgment and care do that, and they're not in any model's training data.
+- [ 121.8– 125.2] Meta fixed the attention problem by giving every MR a risk score.
+- [ 125.2– 129.4] Low-risk MR are approved automatically and humans only review high-risk changes.
+- [ 129.4– 130.1] The result?
+- [ 130.1– 135.9] Production incidence down 98%, rollback rates down 33%, and wait time down 33%.
+- [ 135.9– 138.8] Engineers ship faster and safer while also reviewing less.
+- [ 139.5– 144.0] Live review helps your engineers go safer and faster by auto-approving low-risk changes.
+- [ 144.0– 147.1] Every issue is prioritized by risk based on what a change affects,
+- [ 147.1– 149.9] how far its impact spreads, and the potential consequences,
+- [ 149.9– 151.9] so critical issues never get buried.
+- [ 151.9– 153.7] Then they can understand every change.
+- [ 153.7– 156.5] A slide deck for each one explaining what moved and why.
+- [ 156.5– 158.5] A quick quiz to check the reviewer understood it.
+- [ 158.5– 160.2] Conversations right on the M&R.
+- [ 160.2– 162.4] And Livy, your bot for reports and actions.
+- [ 163.3– 166.6] And it gives your agents what they need to enforce your standards at scale.
+- [ 166.6– 170.4] CICD gates apply precise, customized enforcement on every merge.
+- [ 170.4– 174.1] Integrations help you work with Livy everywhere, in Microsoft Teams and Slack.
+- [ 174.1– 177.9] And MCP lets any preferred AI agent operate Livy right from your own agent.
+- [ 179.3– 181.1] Let agents handle scale.
+- [ 181.1– 182.9] Send your judgment where risk is.
+- [ 182.9– 184.4] Inspection holds it all up!
+- [ 186.8– 188.0] Remember Meta?
+- [ 188.0– 191.7] Every MR scored by risk, and the low-risk ones approved automatically.
+- [ 191.7– 194.0] Live Review brings Meta's approach to your team.
+- [ 194.0– 197.0] Start a review on any MR, and Live Review checks its risk.
+- [ 197.0– 199.6] Low-risk MRs are auto-approved, right on the MR.
+- [ 199.6– 201.7] Risky ones are blocked until someone reviews them.
+- [ 202.7– 204.0] You control the risk threshold.
+- [ 204.7– 208.2] So engineers ship faster and safer while also reviewing less.
+- [ 208.2– 209.9] Live Review keeps you competitive.
+- [ 209.9– 212.5] AI handles the routine, humans review what is risky.
+- [ 213.3– 216.2] The risk-aware AI code reviewer for your critical systems.
+- [ 216.2– 218.3] Sign in to try it, or contact us to learn more.

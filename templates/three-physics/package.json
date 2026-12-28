@@ -1,0 +1,18 @@
+{
+  "name": "three-physics-template",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "vendor": "esbuild node_modules/three/build/three.module.js --bundle --format=esm --minify --legal-comments=none --outfile=assets/vendor/three.module.min.js && cp node_modules/three/examples/jsm/environments/RoomEnvironment.js assets/vendor/",
+    "shot": "node bake/use-shot.mjs",
+    "bake": "node bake/bake.mjs",
+    "bake:check": "node bake/check.mjs"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

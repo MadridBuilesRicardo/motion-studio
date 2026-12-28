@@ -1,0 +1,16 @@
+{
+ "source": "https://x.com/__morse/status/2103485566570369333",
+ "title": "Tommy D. Rossi - tried using the same prompt and asked to make the video more colorful...",
+ "uploader": "Tommy D. Rossi",
+ "uploader_id": "__morse",
+ "upload_date": "20260925",
+ "description": "tried using the same prompt and asked to make the video more colorful. opus 5.5 is really amazing  one shot, it put all the code in a single index.html file and rendered it using playwright frame by frame in a headless window, then ffmpeg to generate the mp4. it used a seek https://t.co/vRhQ9Yx8BL",
+ "webpage_url": "https://x.com/__morse/status/2103485566570369333",
+ "like_count": 203,
+ "view_count": 24941,
+ "duration": 15.424,
+ "width": 720,
+ "height": 720,
+ "fps": 60.0,
+ "has_audio": true
+}
